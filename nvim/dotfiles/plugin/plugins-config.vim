@@ -12,7 +12,7 @@ let g:NERDTrimTrailingWhitespace = 1
 " Enable NERDCommenterToggle to check all selected lines is commented or not
 let g:NERDToggleCheckAllLines = 1
 
-let g:scrolloff_absolute_filetypes = ["qf", "specs.nvim"]
+let g:scrolloff_absolute_filetypes = ["qf"]
 
 lua << EOF
 
@@ -37,43 +37,6 @@ require("ibl").setup {
 require("virt-column").setup({
 	char="┋"
 })
-
--- local specs = require("specs")
--- specs.setup{
--- 	show_jumps  = true,
--- 	min_jump = 10,
--- 	popup = {
--- 		-- Delay before popup displays
--- 		delay_ms = 50,
--- 		-- Time increments used for fade/resize effects
--- 		inc_ms = 20,
--- 		-- starting blend, between 0-100 (fully transparent), see :h winblend
--- 		blend = 100,
--- 		width = 10,
--- 		winhl = "Search",
--- 		fader = nil,
--- 		resizer = specs.shrink_resizer,
--- 	},
--- }
-vim.keymap.set(
-	"n",
-	"n",
-	function()
-		vim.cmd("silent! normal! n")
-		specs.show_specs()
-	end,
-	{silent=true, desc="Go to next search result"}
-)
-vim.keymap.set(
-	"n",
-	"N",
-	function()
-		vim.cmd("silent! normal! N")
-		specs.show_specs()
-	end,
-	{silent=true, desc="Go to previous search result"}
-)
-
 
 local statuscol_builtin = require("statuscol.builtin")
 
