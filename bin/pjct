@@ -110,9 +110,7 @@ function init_github.com {
 	local -r dir_repo="${dir_org}/${repo}"
 
 	if [[ ! -d "${dir_repo,,}" ]]; then
-		if [[ "${org,,}" == "antoineprv" ]]; then
-			execute gh repo clone "${org}/${repo}" "${dir_repo}"
-		elif [[ "${org,,}" == "zero-opt" ]]; then
+		if [[ "${fork}" = "false" ]] || [[ "${org,,}" == "antoineprv" ]]; then
 			execute gh repo clone "${org}/${repo}" "${dir_repo}"
 		else
 			local -r fork_name="fork-${org}-${repo}"
@@ -343,6 +341,10 @@ function parse_cmd {
 				set_option zellij "true"
 				shift
 				;;
+			--fork)
+				set_option fork "true"
+				shift
+				;;
 			*/*/*)
 				set_option provider "$(basename "$(dirname "$(dirname "${1}")")")"
 				set_option org "$(basename "$(dirname "${1}")")"
@@ -376,6 +378,8 @@ function run_main {
 	local repo=""
 	# Use zellij rather than tmux
 	local zellij="false"
+	# Fork the repo on init rather than cloning it directly
+	local fork="false"
 
 	# Parse all command line arguments.
 	parse_options "$@"
