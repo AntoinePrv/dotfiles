@@ -13,6 +13,14 @@ pane_frames true
 pane_frame_style "full"
 session_serialization false
 
+plugins {
+    navigator location="https://github.com/AntoinePrv/dotfiles/releases/download/zellij-navigator-0.46.1-2026-11-29/zellij-navigator.wasm"
+}
+
+load_plugins {
+    navigator
+}
+
 ui {
     pane_frames {
         hide_session_name true
@@ -57,18 +65,11 @@ keybinds {
             }
         }
         bind "Ctrl Alt d" { Detach; }
-        bind "Ctrl Alt Up" {
-            Run "bash" "-c" "\"${ZELLIJ_CONFIG_DIR}/zellij-utils.sh\" previous-session" { name "Switching"; floating true; close_on_exit true; width "0"; height "0"; }
-        }
-        bind "Ctrl Alt Shift Up" {
-            Run "bash" "-c" "\"${ZELLIJ_CONFIG_DIR}/zellij-utils.sh\" start-session" { name "Switching"; floating true; close_on_exit true; width "0"; height "0"; x "1%"; y "1%"; }
-        }
-        bind "Ctrl Alt Down" {
-            Run "bash" "-c" "\"${ZELLIJ_CONFIG_DIR}/zellij-utils.sh\" next-session" { name "Switching"; floating true; close_on_exit true; width "0"; height "0"; x "1%"; y "1%"; }
-        }
-        bind "Ctrl Alt Shift Down" {
-            Run "bash" "-c" "\"${ZELLIJ_CONFIG_DIR}/zellij-utils.sh\" end-session" { name "Switching"; floating true; close_on_exit true; width "0"; height "0"; x "1%"; y "1%"; }
-        }
+        // TODO quick session selection using skim-rs
+        bind "Ctrl Alt Up" { MessagePlugin "navigator" { name "previous-session"; }; }
+        bind "Ctrl Alt Down" { MessagePlugin "navigator" { name "next-session"; }; }
+        bind "Ctrl Alt Shift Up" { MessagePlugin "navigator" { name "first-session"; }; }
+        bind "Ctrl Alt Shift Down" { MessagePlugin "navigator" { name "last-session"; }; }
 
         // Modes
         bind "Ctrl Alt n" { SwitchToMode "Resize"; }

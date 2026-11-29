@@ -1,48 +1,5 @@
 #!/bin/sh
 
-# Utilities to change zellij session according to the (fixed) order in
-# which they were opened, and not by last used.
-
-list_session_names () {
-	zellij list-sessions --short --no-formatting
-}
-
-current_session_name () {
-	echo "${ZELLIJ_SESSION_NAME}"
-}
-
-previous_session_name () {
-	list_session_names | grep -F -x -B1 "$(current_session_name)" | head -1
-}
-
-previous_session () {
-	zellij action switch-session "$(previous_session_name)"
-}
-
-next_session_name () {
-	list_session_names | grep -F -x -A1 "$(current_session_name)" | tail -1
-}
-
-next_session () {
-	zellij action switch-session "$(next_session_name)"
-}
-
-start_session_name () {
-	list_session_names | head -1
-}
-
-start_session () {
-	zellij action switch-session "$(start_session_name)"
-}
-
-end_session_name () {
-	list_session_names | tail -1
-}
-
-end_session () {
-	zellij action switch-session "$(end_session_name)"
-}
-
 # Git segments for zjstatus command widgets, each printing nothing when empty
 # so that the widget, symbol and separator included, is hidden.
 
