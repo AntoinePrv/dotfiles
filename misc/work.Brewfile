@@ -5,7 +5,7 @@ brew "coreutils"
 brew "ghostscript"  # Pdf manip
 brew "mas"          # Mac App Store CLI
 brew "pixi"
-brew "rustup-init"
+brew "rustup"
 brew "eugene1g/safehouse/agent-safehouse"
 
 tap "tinted-theming/tinted"

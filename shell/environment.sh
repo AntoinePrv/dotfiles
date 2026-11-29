@@ -50,6 +50,10 @@ function adjust_path() {
     # Homebrew
     if [ -d "/opt/homebrew/bin" ]; then
         export PATH="/opt/homebrew/bin:${PATH}"
+        local rustup_bin="$(brew --prefix rustup)/bin"
+        if [ -d "${rustup_bin}" ]; then
+            export PATH="${rustup_bin}:${PATH}"
+        fi
     fi
     # Other tools
     export PATH="${CARGO_HOME}/bin:${PATH}"
