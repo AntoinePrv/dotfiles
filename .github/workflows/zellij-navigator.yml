@@ -1,0 +1,52 @@
+name: zellij-navigator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - zellij/zellij-navigator/**
+      - .github/workflows/zellij-navigator.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zellij-navigator
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: zellij/zellij-navigator
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+
+      - name: Test
+        run: cargo test --locked --target x86_64-unknown-linux-gnu
+
+      - name: Build
+        run: cargo build --locked --release --target wasm32-wasip1
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tile_version="$(cargo metadata --locked --format-version 1 | jq --raw-output '.packages[] | select(.name == "zellij-tile") | .version')"
+          tag="zellij-navigator-${tile_version}-$(date --utc +%Y-%m-%d)"
+          # One release per day: a same-day rerun replaces it so the tag follows the latest commit.
+          if gh release view "${tag}" > /dev/null 2>&1; then
+            gh release delete "${tag}" --cleanup-tag --yes
+          fi
+          gh release create "${tag}" \
+            --target "${GITHUB_SHA}" \
+            --title "${tag}" \
+            --notes "zellij-navigator built against zellij-tile ${tile_version} from ${GITHUB_SHA}." \
+            target/wasm32-wasip1/release/zellij-navigator.wasm
