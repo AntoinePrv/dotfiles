@@ -74,18 +74,38 @@ keybinds {
         // Modes
         bind "Ctrl Alt n" { SwitchToMode "Resize"; }
         bind "Ctrl Alt v" { SwitchToMode "Scroll"; }
+        bind "Ctrl Alt /" { SwitchToMode "EnterSearch"; SearchInput 0; }
+    }
+
+    shared_except "normal" {
+        bind "esc" { SwitchToMode "Normal"; }
     }
 
     resize {
         bind "Ctrl Alt n" { SwitchToMode "Normal"; }
     }
 
-    scroll {
-        bind "Ctrl Alt v" { SwitchToMode "Normal"; }
+    shared_among "scroll" "search" {
+        // Also  PageUp, HalfPageUp... available
+        bind "k" { ScrollUp; }
+        bind "j" { ScrollDown; }
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
+        bind "e" { EditScrollback; SwitchToMode "Normal"; }
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
     }
 
-    locked {
-        unbind "Ctrl g"
-        bind "Ctrl Alt g" { SwitchToMode "Normal"; }
+    entersearch {
+        bind "esc" { SwitchToMode "Scroll"; }
+    }
+
+    search {
+        bind "N" { Search "up"; }
+    }
+
+    scroll {
+        bind "v" { SelectCommandAtScrollPosition; }
+        bind "y" { Copy; }
+        bind "Y" { CopyLastCommandOutput; }
     }
 }
