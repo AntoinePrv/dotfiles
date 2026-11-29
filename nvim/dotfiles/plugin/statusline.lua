@@ -1,3 +1,5 @@
+-- TODO cmdheight=0 to drop the blank command-line row, with a command launcher (e.g. snacks.nvim, noice.nvim) to still see what is typed
+
 local symbols = {
     file_modified = "",
     file_readonly = "",
