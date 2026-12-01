@@ -13,3 +13,8 @@ mkdir -p "${XDG_CACHE_HOME}"
 mkdir -p "${XDG_DATA_HOME}"
 mkdir -p "${WORKSPACE_DIR}"
 mkdir -p "${USER_ZSH_COMPLETION_DIR}"
+
+# Raise open files soft limit (macOS defaults to 256)
+if [ "$(uname -s)" = "Darwin" ]; then
+	ulimit -Sn "$(ulimit -Hn)" 2>/dev/null
+fi

@@ -62,7 +62,7 @@ function adjust_path() {
 
 # Add zsh functions (used im completion)
 function adjust_fpath() {
-    if type -P brew &> /dev/null; then
+    if command -v brew &> /dev/null; then
         FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
     fi
     FPATH="${USER_ZSH_COMPLETION_DIR}:${FPATH}"
