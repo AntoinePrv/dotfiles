@@ -88,6 +88,7 @@ function install_dotfiles() {
     symlink "${ROOT}/misc/ipython" "${conf}/ipython"
     symlink "${ROOT}/misc/clangd.yaml" "${conf}/clangd/config.yaml"
     hardlink "${ROOT}/misc/karabiner.json" "${conf}/karabiner/karabiner.json"
+    hardlink "${ROOT}/misc/ghostty.config" "${conf}/ghostty/config"
 
     install_theme
 
