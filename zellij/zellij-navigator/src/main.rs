@@ -6,6 +6,7 @@ use zellij_tile::prelude::*;
 #[derive(Default)]
 struct State {
     wrap: bool,
+    sync_tabs: bool,
     tab_count: usize,
     active_tab: Option<usize>,
 }
@@ -82,8 +83,8 @@ impl State {
         let sessions = order_sessions(
             snapshot
                 .live_sessions
-                .into_iter()
-                .map(|s| (s.name, s.creation_time))
+                .iter()
+                .map(|s| (s.name.clone(), s.creation_time))
                 .collect(),
         );
         let Some(idx) = sessions.iter().position(|s| *s == current) else {
@@ -94,8 +95,18 @@ impl State {
             .and_then(|i| sessions.get(i))
             .filter(|name| **name != current)
         {
-            switch_session(Some(name));
+            switch_session_with_focus(name, self.synced_tab(&snapshot.live_sessions, name), None);
         }
+    }
+
+    /// Current tab index, clamped to the target session tab count.
+    fn synced_tab(&self, sessions: &[SessionInfo], target: &str) -> Option<usize> {
+        if !self.sync_tabs {
+            return None;
+        }
+        let idx = self.active_tab?;
+        let count = sessions.iter().find(|s| s.name == target)?.tabs.len();
+        count.checked_sub(1).map(|last| idx.min(last))
     }
 
     fn navigate_tab(&self, target: Target) {
@@ -114,6 +125,7 @@ impl State {
 impl ZellijPlugin for State {
     fn load(&mut self, configuration: BTreeMap<String, String>) {
         self.wrap = configuration.get("wrap").is_some_and(|v| v == "true");
+        self.sync_tabs = configuration.get("sync_tabs").is_some_and(|v| v == "true");
         request_permission(&[
             PermissionType::ReadApplicationState,
             PermissionType::ChangeApplicationState,

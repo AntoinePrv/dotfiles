@@ -5,7 +5,10 @@ and between tabs. It does nothing on its own: actions are triggered by `MessageP
 keybindings.
 
 Messages: `{first,previous,next,last}-{session,tab}`.
-Configuration: `wrap "true"` to cycle past the ends (default clamps).
+Configuration:
+- `wrap "true"` to cycle past the ends (default clamps).
+- `sync_tabs "true"` to land on the same tab index when switching session (clamped to the
+  target tab count), instead of the target session current tab.
 
 ## Build
 
@@ -29,6 +32,7 @@ cargo test --target "$(rustc -vV | sed -n 's/host: //p')"
 plugins {
     navigator location="file:/path/to/zellij-navigator.wasm" {
         wrap "false"
+        sync_tabs "false"
     }
 }
 
