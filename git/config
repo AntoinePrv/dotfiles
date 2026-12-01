@@ -3,7 +3,21 @@
 
 [core]
 	excludesfile = ~/.config/git/ignore
-	pager = less -F  # Simply cat if fit on screen
+	pager = delta
+
+[pager]
+	diff = delta
+	show = delta
+	log = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	syntax-theme = base16
+	detect-dark-light = always
+	line-numbers = true
+	hyperlinks = true
 
 [alias]
 	graph = log --oneline --abbrev-commit --graph --decorate --color

@@ -6,6 +6,7 @@ pixi global install --environment devutils \
   fzf \
   gh \
   git \
+  git-delta \
   git-lfs \
   htop \
   jq \
